@@ -1,0 +1,30 @@
+services:
+  tenally_db:
+    container_name: tenally_db
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tenally_development
+      POSTGRES_HOST: tenally_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  tenally_app:
+    build: .
+    container_name: tenally_app
+    working_dir: /rails
+    ports:
+      - '3000:3000'
+    environment:
+      RAILS_ENV: development
+    volumes:
+      - .:/rails
+      - gem_cache:/usr/local/bundle
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    depends_on:
+      - tenally_db
+volumes:
+  db_data:
+  gem_cache:
