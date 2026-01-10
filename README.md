@@ -32,7 +32,7 @@ These flows are intentionally isolated to ensure security, clarity, and scalabil
 ### Setup
 
 ```bash
-git clone https://github.com/your-username/tenally.git
+git clone git@github.com:julie-ify/tenally.git
 cd tenally
 bundle install
 rails db:setup
@@ -43,7 +43,7 @@ rails db:setup
 - Start app
 
 ```bash
-docker compose -f docker-compose.dev.yml build && docker compose -f docker-compose.dev.yml up
+docker compose build && docker compose up
 ```
 
 This will start server on `http://localhost:3000`
@@ -51,7 +51,7 @@ This will start server on `http://localhost:3000`
 - Stop app
 
 ```bash
-docker compose -f docker-compose.dev.yml down
+docker compose down
 ```
 
 - Reset the database

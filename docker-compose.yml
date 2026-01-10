@@ -1,19 +1,15 @@
 services:
   tenally_db:
-    container_name: tenally_db
     image: postgres:15
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: tenally_development
-      POSTGRES_HOST: tenally_db
-    ports:
-      - '5432:5432'
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
     volumes:
       - db_data:/var/lib/postgresql/data
   tenally_app:
+    image: tenally_app:dev
     build: .
-    container_name: tenally_app
     working_dir: /rails
     ports:
       - '3000:3000'
