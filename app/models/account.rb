@@ -1,4 +1,7 @@
 class Account < ApplicationRecord
+  has_many :memberships, dependent: :destroy
+  has_many :users, through: :memberships
+
   enum :status, {
     active: 0,
     suspended: 1,

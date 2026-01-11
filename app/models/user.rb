@@ -1,4 +1,7 @@
 class User < ApplicationRecord
+  has_many :memberships, dependent: :destroy
+  has_many :accounts, through: :memberships
+
   validates :email,
             presence: true,
             uniqueness: { case_sensitive: false },
