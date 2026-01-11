@@ -224,9 +224,6 @@ GEM
       rack (>= 1.1)
       rubocop (>= 1.75.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
-    rubocop-rspec (3.9.0)
-      lint_roller (~> 1.1)
-      rubocop (~> 1.81)
     ruby-progressbar (1.13.0)
     securerandom (0.4.1)
     stringio (3.2.0)
@@ -256,7 +253,6 @@ DEPENDENCIES
   rails (~> 7.1.5, >= 7.1.5.2)
   rubocop
   rubocop-rails
-  rubocop-rspec
   tzinfo-data
 
 RUBY VERSION
