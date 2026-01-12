@@ -59,3 +59,27 @@ docker compose down
 ```bash
 docker volume rm tenally_db_data
 ```
+
+- Connect psql from shell
+
+```bash
+docker compose exec tenally_db psql -U postgres -d tenally_development
+```
+
+- Run rubocop
+
+```bash
+docker compose exec tenally_app bundle exec rubocop
+```
+
+- Run db migration
+
+```bash
+docker compose tenally_app bundle exec rails db:migrate
+```
+
+- Access Rails console
+
+```bash
+docker compose exec tenally_app bundle exec rails c
+```
